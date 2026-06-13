@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>NEON VOID — Cyberpunk Space Runner</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Orbitron (display) + Share Tech Mono (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════════ -->
+  <div id="loading-screen" class="screen active">
+    <div class="load-content">
+      <div class="load-logo">NEON<span>VOID</span></div>
+      <div class="load-bar-wrap">
+        <div class="load-bar" id="load-bar"></div>
+      </div>
+      <div class="load-text" id="load-text">INITIALIZING SYSTEMS…</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       START MENU
+  ═══════════════════════════════════════════ -->
+  <div id="start-screen" class="screen">
+    <canvas id="menu-canvas"></canvas>
+    <div class="menu-ui">
+      <div class="title-block">
+        <div class="title-sub">// CYBERPUNK SPACE RUNNER //</div>
+        <div class="title-main">NEON<br/><span>VOID</span></div>
+        <div class="title-version">v2.0.77 — ARCADE EDITION</div>
+      </div>
+      <div class="menu-hint">PRESS <kbd>SPACE</kbd> OR TAP TO FLY</div>
+      <button class="btn-start" id="btn-start">► LAUNCH MISSION</button>
+      <div class="best-score-display">
+        BEST SCORE: <span id="menu-best">0</span>
+      </div>
+      <div class="scanline-overlay"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       GAME SCREEN
+  ═══════════════════════════════════════════ -->
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud-score">
+        <div class="hud-label">SCORE</div>
+        <div class="hud-value" id="hud-score">0</div>
+      </div>
+      <div class="hud-best">
+        <div class="hud-label">BEST</div>
+        <div class="hud-value" id="hud-best">0</div>
+      </div>
+      <button class="btn-pause" id="btn-pause">⏸</button>
+    </div>
+    <!-- Pause Overlay -->
+    <div class="pause-overlay" id="pause-overlay">
+      <div class="pause-panel">
+        <div class="pause-title">// PAUSED //</div>
+        <button class="btn-resume" id="btn-resume">► RESUME</button>
+        <button class="btn-menu" id="btn-menu-from-pause">MAIN MENU</button>
+      </div>
+    </div>
+    <div class="scanline-overlay"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       GAME OVER SCREEN
+  ═══════════════════════════════════════════ -->
+  <div id="gameover-screen" class="screen">
+    <canvas id="gameover-canvas"></canvas>
+    <div class="gameover-ui">
+      <div class="go-panel">
+        <div class="go-glitch" data-text="GAME OVER">GAME OVER</div>
+        <div class="go-scores">
+          <div class="go-score-row">
+            <span class="go-label">SCORE</span>
+            <span class="go-val" id="go-score">0</span>
+          </div>
+          <div class="go-score-row best-row">
+            <span class="go-label">BEST</span>
+            <span class="go-val" id="go-best">0</span>
+          </div>
+          <div class="go-new-best" id="go-new-best">✦ NEW BEST ✦</div>
+        </div>
+        <div class="go-buttons">
+          <button class="btn-restart" id="btn-restart">► PLAY AGAIN</button>
+          <button class="btn-menu" id="btn-menu-from-go">MAIN MENU</button>
+        </div>
+      </div>
+      <div class="scanline-overlay"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
